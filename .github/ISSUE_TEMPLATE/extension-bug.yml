@@ -1,0 +1,36 @@
+name: Shared extension issue
+description: Report a source or behavior issue in a shared PECL module branch.
+title: "Extension issue: "
+labels: ["extension"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module and version
+      placeholder: igbinary 2.0.8
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Module branch and commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PHP version, distribution, architecture and SAPI
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior and relevant output
+    validations:
+      required: true
