@@ -1,0 +1,28 @@
+# PHP Legacy Backports
+
+PHP Legacy Backports is an information and source repository for patched PHP releases on Debian and Ubuntu.
+
+## Published packages
+
+- PHP 5.4.45 for Debian 7 Wheezy, amd64: https://php54-legacy-backports.dont-stop-me-now.com/
+- PHP 5.4 APT package index: https://php54-legacy-backports.dont-stop-me-now.com/dists/wheezy/main/binary-amd64/Packages
+- PHP 5.4 verification: https://php54-legacy-backports.dont-stop-me-now.com/#testing-checks-title
+
+## Project source
+
+- GitHub repository: https://github.com/amaxcz/php-legacy-backports
+- Coverage model: https://github.com/amaxcz/php-legacy-backports/blob/main/docs/coverage-model.md
+- PECL source branch policy: https://github.com/amaxcz/php-legacy-backports/blob/main/docs/pecl-source-branches.md
+
+## Catalog scope
+
+- Debian 7 and later releases
+- Ubuntu LTS releases from 12.04 onward
+
+## Planned coverage
+
+- PHP 5.3 on Ubuntu 12.04 Precise
+- PHP 5.5, with applicable fixes reviewed in bundled ext/opcache
+- PHP 5.6, with applicable fixes reviewed in bundled ext/opcache
+
+APCu, igbinary and Zend OPcache are in active development in the PHP 5.4 project. Their sources have not yet been imported into module branches in this repository.

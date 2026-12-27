@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="description" content="PHP Legacy Backports tracks patched PHP builds for Debian and Ubuntu, with coverage by release, SAPI, architecture and extension.">
+<meta name="keywords" content="PHP legacy backports, PHP 5.3, PHP 5.4, PHP 5.5, PHP 5.6, Debian PHP, Ubuntu PHP, PECL extensions">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://php-legacy-backports.dont-stop-me-now.com/">
+<title>PHP Legacy Backports — PHP 5.x for Debian and Ubuntu</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PHP Legacy Backports">
+<meta property="og:title" content="PHP Legacy Backports — PHP 5.x for Debian and Ubuntu">
+<meta property="og:description" content="Coverage, package status, SAPI and extension details for patched PHP releases on Debian and Ubuntu.">
+<meta property="og:url" content="https://php-legacy-backports.dont-stop-me-now.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PHP Legacy Backports — PHP 5.x for Debian and Ubuntu">
+<meta name="twitter:description" content="Coverage, package status, SAPI and extension details for patched PHP releases on Debian and Ubuntu.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PHP Legacy Backports","url":"https://php-legacy-backports.dont-stop-me-now.com/","description":"Coverage, package status, SAPI and extension details for patched PHP releases on Debian and Ubuntu.","isPartOf":{"@type":"WebSite","name":"dont-stop-me-now.com","url":"https://dont-stop-me-now.com/"},"about":{"@type":"SoftwareSourceCode","name":"PHP Legacy Backports","codeRepository":"https://github.com/amaxcz/php-legacy-backports","programmingLanguage":"PHP"}}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1e293b;--muted:#475569;--card:#f8fafc;--border:#e2e8f0;--code-bg:#f1f5f9;--link:#0369a1}
+@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--border:#334155;--code-bg:#0b1120;--link:#38bdf8}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1120px;margin:2rem auto;padding:0 1rem;line-height:1.55;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1{margin-bottom:.25rem;font-size:1.9rem}h2{margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.35rem}h3{margin-top:1.25rem}
+.subtitle{margin:0 0 1rem;color:var(--muted);font-size:1.05rem;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.85rem;margin:1.25rem 0 1.5rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem}
+.card h3{margin:0 0 .3rem;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+pre,code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:.88em;border:1px solid var(--border)}
+pre{padding:12px;overflow:auto}pre code{border:none;padding:0}
+.table-wrap{overflow-x:auto;margin-top:.85rem}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card);white-space:nowrap}
+.sha256 code{word-break:break-all;font-size:.8em}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin:1rem 0}
+.chain-step{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem}
+.chain-step strong{display:block;margin-bottom:.25rem;font-size:.92rem}
+.chain-step span{color:var(--muted);font-size:.85rem}
+footer{font-size:.9rem;color:var(--muted);margin-top:1.75rem}
+details{margin:.6rem 0;border:1px solid var(--border);border-radius:8px;padding:.55rem .85rem;background:var(--card)}
+details summary{cursor:pointer;font-weight:600}
+details pre{margin:.6rem 0 0}
+hr{border:0;border-top:1px solid var(--border);margin:2rem 0 1rem}
+</style></head>
+<body>
+<h1>PHP Legacy Backports</h1>
+<p class="subtitle">Patched PHP builds and shared extension sources for Debian and Ubuntu systems.</p>
+<p>Project source: <a href="https://github.com/amaxcz/php-legacy-backports">GitHub repository</a></p>
+<p>This repository is the information center for the PHP backports. Debian packages, build recipes and PHP core patches are maintained in the project for each PHP release. The matrix below distinguishes published builds from planned combinations.</p>
+<div class="cards">
+<div class="card"><h3><a href="#matrix">Published packages</a></h3><p>One package set is available. See its matrix row.</p></div>
+<div class="card"><h3><a href="#matrix">Coverage matrix</a></h3><p>PHP release, distribution, architecture and SAPI.</p></div>
+<div class="card"><h3><a href="#modules">PECL sources</a></h3><p>Current development and the planned source handoff.</p></div>
+<div class="card"><h3><a href="#verification">Verification</a></h3><p>Links to package and test records in each build project.</p></div>
+</div>
+
+<h2 id="matrix">PHP and distribution matrix</h2>
+<div class="table-wrap"><table><thead><tr><th>PHP</th><th>Distribution release</th><th>Architecture</th><th>Status</th><th>SAPI and module notes</th></tr></thead><tbody>
+<tr><td>5.4.45</td><td>Debian 7 Wheezy</td><td><code>amd64</code></td><td>Published</td><td>32 packages: CLI, CGI, FPM, Apache module and filter, embed, plus extensions. <a href="https://php54-legacy-backports.dont-stop-me-now.com/">Package page</a> · <a href="https://php54-legacy-backports.dont-stop-me-now.com/dists/wheezy/main/binary-amd64/Packages">APT index</a> · <a href="https://php54-legacy-backports.dont-stop-me-now.com/#testing-checks-title">Verification</a>. The release project marks this work as heavy development and does not recommend production use.</td></tr>
+<tr><td>5.3</td><td>Ubuntu 12.04 Precise</td><td>Not selected</td><td>Planned</td><td>Next PHP build target. Apache 2.2 packages for Precise are maintained in a <a href="https://apache22-legacy-backports.dont-stop-me-now.com/">separate project</a>.</td></tr>
+<tr><td>5.5</td><td>Ubuntu 14.04 Trusty candidate</td><td>Not selected</td><td>Candidate</td><td>OPcache is part of the PHP source tree. Review fixes in the matching <code>ext/opcache</code>.</td></tr>
+<tr><td>5.6</td><td>Debian 8 Jessie candidate</td><td>Not selected</td><td>Candidate</td><td>OPcache is part of the PHP source tree. Review fixes in the matching <code>ext/opcache</code>.</td></tr>
+</tbody></table></div>
+<p>The catalog starts with Debian 7 and includes later Debian releases. For Ubuntu, it starts with 12.04 and includes LTS releases only. A catalog entry does not mean packages exist for that system. Only rows marked Published have an installable package repository.</p>
+<h3>Debian releases in the catalog</h3>
+<p>7 Wheezy, 8 Jessie, 9 Stretch, 10 Buster, 11 Bullseye, 12 Bookworm, 13 Trixie, 14 Forky (testing), and sid (unstable).</p>
+<h3>Ubuntu LTS releases in the catalog</h3>
+<p>12.04 Precise Pangolin, 14.04 Trusty Tahr, 16.04 Xenial Xerus, 18.04 Bionic Beaver, 20.04 Focal Fossa, 22.04 Jammy Jellyfish, 24.04 Noble Numbat, and 26.04 Resolute Raccoon.</p>
+
+<h2 id="modules">Extension source branches</h2>
+<p>APCu, igbinary, and Zend OPcache are being developed and tested in the PHP 5.4 project. Their source remains there while that work continues. There are no shared module branches in this repository yet.</p>
+<div class="table-wrap"><table><thead><tr><th>Module</th><th>PHP 5.4 source</th><th>Version</th><th>Shared branch status</th><th>PHP 5.5 and 5.6</th></tr></thead><tbody>
+<tr><td>APCu</td><td>PECL</td><td>4.0.11</td><td>Not transferred</td><td>Compatibility to be reviewed</td></tr>
+<tr><td>igbinary</td><td>PECL</td><td>2.0.8</td><td>Not transferred</td><td>Compatibility to be reviewed</td></tr>
+<tr><td>Zend OPcache</td><td>PECL 7.0.5</td><td>7.0.5</td><td>Not transferred</td><td>Bundled as <code>ext/opcache</code>; fixes must be reviewed in the PHP source tree</td></tr>
+</tbody></table></div>
+<p>When a module is ready, its upstream source archive and checksum, patch history, and final patched tree will be imported into a branch named after the module. Each PHP build project will pin the revision it uses and keep its own package rules and branding patches.</p>
+
+<h2 id="verification">Build and verification records</h2>
+<p>Each PHP release project maintains its own source baseline, Debian packaging, build workflow, package repository and verification records. The matrix links to those materials for each published build. SAPI checks, extension tests and security patch records belong to the release that produced the packages.</p>
+
+<h2 id="why">Why these backports exist</h2>
+<p>PHP applications can outlive the hardware and operating system they were built for. Some systems return from old disk images or backups. Others stay in service while a multi-year rewrite is underway, or need to run locally so a team can verify old behavior and migrate stored data. Their operators may be tied to a particular PHP ABI, SAPI, extension or package set.</p>
+<p>These projects update and test the PHP layer that can be maintained. They do not update the operating system as a whole. Each published row names its distribution, PHP version, architecture and tested interfaces so the operator can tell what the package covers.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>Can I install packages from this repository?</summary><p>No. This repository contains the project information, matrix and shared source branches. Installable packages are published by the PHP release projects linked from the matrix.</p></details>
+<details><summary>Does every Debian or Ubuntu release in the catalog have a backport?</summary><p>No. The catalog lists the systems in scope. The matrix marks a package Published only when a release project provides it.</p></details>
+<details><summary>Where should I report a package problem?</summary><p>Report it in the GitHub repository for the PHP release that produced the package. Report matrix, website and shared-source issues in the <a href="https://github.com/amaxcz/php-legacy-backports/issues">PHP metarepository</a>.</p></details>
+<details><summary>Where are the PECL module branches?</summary><p>They have not been created yet. Development is still active in the PHP project that currently owns these modules. The sources will move after a module is ready.</p></details>
+
+<hr>
+<footer><p>Related project: <a href="https://apache22-legacy-backports.dont-stop-me-now.com/">Apache 2.2 Legacy Backports</a> · PHP source: <a href="https://github.com/amaxcz/php-legacy-backports">GitHub</a> · <a href="llms.txt">Plain-text project summary</a>.</p></footer>
+</body>
+</html>
